@@ -7,23 +7,64 @@ class Program
     // Напишите сортировку сами (например, пузырьком), меняя местами элементы массива.
     static void SortByName(Student[] students)
     {
-        // TODO: напишите решение здесь
+        if (students == null || students.Length <= 1)
+            return;
+
+        for (int i = 0; i < students.Length - 1; i++)
+        {
+            bool swapped = false;
+            for (int j = 0; j < students.Length - 1 - i; j++)
+            {
+                if (string.Compare(students[j + 1]?.Name, students[j]?.Name) < 0)
+                {
+                    Student temp = students[j];
+                    students[j] = students[j + 1];
+                    students[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped)
+                break;
+        }
     }
 
     // Перенесите сюда свой метод FindHigh из Задания 8:
     // новый массив из студентов, у которых есть оценки и средний балл >= minAverage.
     static Student[] FindHigh(Student[] group, double minAverage)
     {
-        // TODO: напишите решение здесь
-        return new Student[0];
+        if (group == null || group.Length == 0)
+            return new Student[0];
+
+        int count = 0;
+        for (int i = 0; i < group.Length; i++)
+        {
+            Student s = group[i];
+            if (s != null && s.HasScores && s.Average >= minAverage)
+                count++;
+        }
+
+        Student[] result = new Student[count];
+        int index = 0;
+        for (int i = 0; i < group.Length; i++)
+        {
+            Student s = group[i];
+            if (s != null && s.HasScores && s.Average >= minAverage)
+            {
+                result[index] = s;
+                index++;
+            }
+        }
+
+        return result;
     }
 
     // Верните студентов с высоким баллом, отсортированных по имени.
     // Используйте FindHigh и SortByName. Исходный массив group менять нельзя.
     static Student[] HighSortedByName(Student[] group, double minAverage)
     {
-        // TODO: напишите решение здесь
-        return new Student[0];
+        Student[] high = FindHigh(group, minAverage);
+        SortByName(high);
+        return high;
     }
 
     static void Main()
