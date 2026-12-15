@@ -1,10 +1,7 @@
-using System.Globalization;
 
 class Program
 {
-    // Отсортируйте массив студентов по имени (Name) в алфавитном порядке, прямо в этом массиве.
-    // Сравнение строк: string.Compare(a.Name, b.Name) < 0 — значит a стоит раньше b.
-    // Напишите сортировку сами (например, пузырьком), меняя местами элементы массива.
+
     static void SortByName(Student[] students)
     {
         if (students == null || students.Length <= 1)
@@ -28,8 +25,6 @@ class Program
         }
     }
 
-    // Перенесите сюда свой метод FindHigh из Задания 8:
-    // новый массив из студентов, у которых есть оценки и средний балл >= minAverage.
     static Student[] FindHigh(Student[] group, double minAverage)
     {
         if (group == null || group.Length == 0)
@@ -58,8 +53,7 @@ class Program
         return result;
     }
 
-    // Верните студентов с высоким баллом, отсортированных по имени.
-    // Используйте FindHigh и SortByName. Исходный массив group менять нельзя.
+ 
     static Student[] HighSortedByName(Student[] group, double minAverage)
     {
         Student[] high = FindHigh(group, minAverage);
@@ -70,7 +64,7 @@ class Program
     static void Main()
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
-        CultureInfo.CurrentCulture = new CultureInfo("ru-RU"); // дробная часть через запятую и русский алфавит
+        CultureInfo.CurrentCulture = new CultureInfo("ru-RU"); 
 
         Student[] three =
         {
@@ -101,7 +95,7 @@ class Program
             Console.WriteLine(s);
     }
 
-    // Имена через запятую; null в массиве показывается как "null".
+    
     static string Names(Student[] a)
     {
         if (a.Length == 0) return "(пусто)";
